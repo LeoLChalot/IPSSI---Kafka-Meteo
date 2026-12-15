@@ -7,6 +7,7 @@
 #   Master Spark    http://localhost:8080
 #   HDFS            http://localhost:9870
 #   Kafka           kafka:9092 depuis les conteneurs, localhost:9094 depuis le PC
+#   Dashboard       http://localhost:8000   (dashboard.py, Exercice 13)
 
 x-spark: &spark
   image: kafka-meteo/pyspark:latest
@@ -102,6 +103,7 @@ services:
     ports:
       - "8888:8888"
       - "4040-4042:4040-4042"
+      - "8000:8000"              # dashboard météo (dashboard.py)
     command: ["start-notebook.sh", "--IdentityProvider.token="]
 
   kafka:
